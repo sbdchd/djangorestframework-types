@@ -6,7 +6,7 @@ from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.serializers import Serializer
-from rest_framework.test import APIClient
+from rest_framework.test import APIClient, APITestCase
 from typing_extensions import assert_type
 
 
@@ -54,3 +54,15 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_test_case_client_class_types() -> None:
+    # Django's test case instantiates client_class for each test, so it holds the client class.
+    class SessionAPIClient(APIClient):
+        pass
+
+    class SessionTestCase(APITestCase):
+        client_class = SessionAPIClient
+
+    client: APIClient = SessionTestCase.client_class()
+    assert isinstance(client, APIClient)
