@@ -28,6 +28,7 @@ from typing import (
 from django.core.files.base import File
 from django.db import models
 from rest_framework.serializers import BaseSerializer
+from typing_extensions import Self
 
 class _Empty(Enum):
     sentinel = 0
@@ -145,8 +146,8 @@ class Field(Generic[_VT, _DT, _RP, _IN]):
     def root(self) -> BaseSerializer: ...
     @property
     def context(self) -> dict[str, Any]: ...
-    def __new__(cls, *args: Any, **kwargs: Any) -> Field[Any, Any, Any, Any]: ...
-    def __deepcopy__(self, memo: Mapping[Any, Any]) -> Field[Any, Any, Any, Any]: ...
+    def __new__(cls, *args: Any, **kwargs: Any) -> Self: ...
+    def __deepcopy__(self, memo: Mapping[Any, Any]) -> Self: ...
 
 class BooleanField(
     Field[
@@ -428,6 +429,7 @@ class DecimalField(Field[Decimal, Union[int, float, str, Decimal], str, Any]):
         min_value: Decimal | int | float = ...,
         localize: bool = ...,
         rounding: str | None = ...,
+        normalize_output: bool = ...,
         *,
         read_only: bool = ...,
         write_only: bool = ...,
@@ -521,6 +523,7 @@ class DurationField(Field[datetime.timedelta, Union[datetime.timedelta, str], st
     def __init__(
         self,
         *,
+        format: str | None = ...,
         max_value: datetime.timedelta | int | float = ...,
         min_value: datetime.timedelta | int | float = ...,
         read_only: bool = ...,
@@ -551,8 +554,8 @@ class ChoiceField(Field[str, Union[str, int, tuple[str | int, str | int | tuple[
         read_only: bool = ...,
         write_only: bool = ...,
         required: bool = ...,
-        default: _Empty | str | int | Callable[[], str] | Callable[[], int] = ...,
-        initial: _Empty | str | int | Callable[[], str] | Callable[[], int] = ...,
+        default: _Empty | str | int | Callable[[], str] | Callable[[], int] | None = ...,
+        initial: _Empty | str | int | Callable[[], str] | Callable[[], int] | None = ...,
         source: str = ...,
         label: str = ...,
         help_text: str = ...,
@@ -589,12 +592,14 @@ class MultipleChoiceField(
         | Sequence[str]
         | Sequence[int]
         | Callable[[], Sequence[str]]
-        | Callable[[], Sequence[int]] = ...,
+        | Callable[[], Sequence[int]]
+        | None = ...,
         initial: _Empty
         | Sequence[str]
         | Sequence[int]
         | Callable[[], Sequence[str]]
-        | Callable[[], Sequence[int]] = ...,
+        | Callable[[], Sequence[int]]
+        | None = ...,
         source: str = ...,
         label: str = ...,
         help_text: str = ...,
@@ -619,8 +624,8 @@ class FilePathField(ChoiceField):
         required: bool = ...,
         read_only: bool = ...,
         write_only: bool = ...,
-        default: _Empty | str | int | Callable[[], str] | Callable[[], int] = ...,
-        initial: _Empty | str | int | Callable[[], str] | Callable[[], int] = ...,
+        default: _Empty | str | int | Callable[[], str] | Callable[[], int] | None = ...,
+        initial: _Empty | str | int | Callable[[], str] | Callable[[], int] | None = ...,
         source: str = ...,
         label: str = ...,
         help_text: str = ...,
@@ -643,8 +648,8 @@ class FileField(Field[File, File, Union[str, None], Any]):  # this field can ret
         read_only: bool = ...,
         write_only: bool = ...,
         required: bool = ...,
-        default: _Empty | File | Callable[[], File] = ...,
-        initial: _Empty | File | Callable[[], File] = ...,
+        default: _Empty | File | Callable[[], File] | None = ...,
+        initial: _Empty | File | Callable[[], File] | None = ...,
         source: str = ...,
         label: str = ...,
         help_text: str = ...,
@@ -665,8 +670,8 @@ class ImageField(FileField):
         read_only: bool = ...,
         write_only: bool = ...,
         required: bool = ...,
-        default: _Empty | File | Callable[[], File] = ...,
-        initial: _Empty | File | Callable[[], File] = ...,
+        default: _Empty | File | Callable[[], File] | None = ...,
+        initial: _Empty | File | Callable[[], File] | None = ...,
         source: str = ...,
         label: str = ...,
         help_text: str = ...,
