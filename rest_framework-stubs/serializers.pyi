@@ -8,7 +8,6 @@ from collections.abc import (
 )
 from typing import (
     Any,
-    Literal,
     NoReturn,
 )
 
@@ -190,15 +189,6 @@ class ModelSerializer(Serializer, BaseSerializer):
     serializer_choice_field: type[Field[Any, Any, Any, Any]] = ...
     url_field_name: str | None = ...
     instance: Any
-
-    class Meta:
-        model: Any
-        fields: Sequence[str] | Literal["__all__"]
-        read_only_fields: Sequence[str] | None
-        exclude: Sequence[str] | None
-        depth: int | None
-        extra_kwargs: dict[str, dict[str, Any]]
-
     def __init__(
         self,
         instance: None | Any | Sequence[Any] | QuerySet[Any] | Manager[Any] = ...,

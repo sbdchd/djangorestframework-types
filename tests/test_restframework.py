@@ -5,7 +5,7 @@ from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
-from rest_framework.serializers import Serializer
+from rest_framework.serializers import ModelSerializer, Serializer
 from rest_framework.test import APIClient
 from typing_extensions import assert_type
 
@@ -54,3 +54,16 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_model_serializer_meta_types() -> None:
+    # ModelSerializer declares no Meta at runtime, so a serializer's own Meta overrides nothing.
+    class BookModel(Model):
+        pass
+
+    class BookSerializer(ModelSerializer):
+        class Meta:
+            model = BookModel
+            fields = ("id",)
+
+    assert_type(BookSerializer.Meta.model, type[BookModel])
