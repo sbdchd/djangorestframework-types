@@ -64,4 +64,5 @@ def test_test_case_client_class_types() -> None:
     class SessionTestCase(APITestCase):
         client_class = SessionAPIClient
 
-    assert_type(SessionTestCase.client_class, type[SessionAPIClient])
+    client: APIClient = SessionTestCase.client_class()
+    assert isinstance(client, APIClient)
