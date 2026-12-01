@@ -66,4 +66,5 @@ def test_model_serializer_meta_types() -> None:
             model = BookModel
             fields = ("id",)
 
-    assert_type(BookSerializer.Meta.model, type[BookModel])
+    book_model: type[BookModel] = BookSerializer.Meta.model
+    assert book_model is BookModel
