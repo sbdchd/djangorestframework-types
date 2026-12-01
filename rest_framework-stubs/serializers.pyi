@@ -92,6 +92,8 @@ class BaseSerializer(Field[Any, Any, Any, Any]):
         partial: bool = ...,
         many: bool = ...,
         allow_empty: bool = ...,
+        max_length: int | None = ...,
+        min_length: int | None = ...,
         context: dict[str, Any] = ...,
         read_only: bool = ...,
         write_only: bool = ...,
@@ -152,6 +154,8 @@ class ListSerializer(BaseSerializer):
     many: bool = ...
     default_error_messages: dict[str, Any] = ...
     allow_empty: bool | None = ...
+    max_length: int | None = ...
+    min_length: int | None = ...
     def __init__(
         self,
         instance: Any | None = ...,
@@ -159,6 +163,8 @@ class ListSerializer(BaseSerializer):
         partial: bool = ...,
         context: dict[str, Any] = ...,
         allow_empty: bool = ...,
+        max_length: int | None = ...,
+        min_length: int | None = ...,
         child: Field[Any, Any, Any, Any] | BaseSerializer | None = ...,
         read_only: bool = ...,
         write_only: bool = ...,

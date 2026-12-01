@@ -5,7 +5,7 @@ from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
-from rest_framework.serializers import Serializer
+from rest_framework.serializers import ListSerializer, Serializer
 from rest_framework.test import APIClient
 from typing_extensions import assert_type
 
@@ -54,3 +54,16 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_serializer_many_takes_the_list_length_bounds() -> None:
+    """
+    many=True hands max_length and min_length on to the ListSerializer it builds,
+    next to allow_empty, which BaseSerializer already takes.
+    """
+
+    class ItemSerializer(Serializer):
+        pass
+
+    ItemSerializer(many=True, max_length=10, min_length=1)
+    ListSerializer(child=ItemSerializer(), max_length=10, min_length=1)
