@@ -59,6 +59,8 @@ class APIRequestFactory(DjangoRequestFactory):
         secure: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def post(  # type: ignore [override]
@@ -69,6 +71,8 @@ class APIRequestFactory(DjangoRequestFactory):
         content_type: str | None = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def put(  # type: ignore [override]
@@ -79,6 +83,8 @@ class APIRequestFactory(DjangoRequestFactory):
         content_type: str | None = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def patch(  # type: ignore [override]
@@ -89,6 +95,8 @@ class APIRequestFactory(DjangoRequestFactory):
         content_type: str | None = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def delete(  # type: ignore [override]
@@ -99,6 +107,8 @@ class APIRequestFactory(DjangoRequestFactory):
         content_type: str | None = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def options(  # type: ignore [override]
@@ -109,6 +119,8 @@ class APIRequestFactory(DjangoRequestFactory):
         content_type: Any | None = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
     def generic(  # type: ignore[override]
@@ -120,6 +132,8 @@ class APIRequestFactory(DjangoRequestFactory):
         secure: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Request: ...
 
@@ -139,6 +153,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def post(  # type: ignore [override]
@@ -150,6 +166,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def put(  # type: ignore [override]
@@ -161,6 +179,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def patch(  # type: ignore [override]
@@ -172,6 +192,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def delete(  # type: ignore [override]
@@ -183,6 +205,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def options(  # type: ignore [override]
@@ -194,6 +218,8 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         follow: bool = ...,
         *,
         QUERY_STRING: str = ...,
+        headers: Mapping[str, Any] | None = ...,
+        query_params: Mapping[str, Any] | None = ...,
         **extra: str,
     ) -> Response: ...
     def logout(self) -> None: ...

@@ -6,7 +6,7 @@ from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.serializers import Serializer
-from rest_framework.test import APIClient
+from rest_framework.test import APIClient, APIRequestFactory
 from typing_extensions import assert_type
 
 
@@ -54,3 +54,22 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_test_client_takes_headers_and_query_params() -> None:
+    """DRF's test client forwards headers and query_params to Django's, which has taken both since 4.2 and 5.1."""
+    client = APIClient()
+    headers = {"Referer": "https://example.com"}
+    query_params = {"tag": ["a", "b"], "page": "2"}
+
+    client.get("/api/v1/foo", headers=headers, query_params=query_params)
+    client.post("/api/v1/foo", {"a": 1}, format="json", headers=headers, query_params=query_params)
+    client.put("/api/v1/foo", {"a": 1}, format="json", headers=headers, query_params=query_params)
+    client.patch("/api/v1/foo", {"a": 1}, format="json", headers=headers, query_params=query_params)
+    client.delete("/api/v1/foo", headers=headers, query_params=query_params)
+    client.options("/api/v1/foo", headers=headers, query_params=query_params)
+
+    factory = APIRequestFactory()
+    factory.get("/api/v1/foo", headers=headers, query_params=query_params)
+    factory.post("/api/v1/foo", {"a": 1}, format="json", headers=headers, query_params=query_params)
+    factory.generic("GET", "/api/v1/foo", headers=headers, query_params=query_params)
