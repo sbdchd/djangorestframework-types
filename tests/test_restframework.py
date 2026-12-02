@@ -5,8 +5,10 @@ from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.request import Request
 from rest_framework.serializers import Serializer
 from rest_framework.test import APIClient
+from rest_framework.views import APIView
 from typing_extensions import assert_type
 
 
@@ -54,3 +56,13 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+class DeniedView(APIView):
+    """DRF's permission_denied takes the code of the PermissionDenied it raises."""
+
+    def check_permissions(self, request: Request) -> None:
+        self.permission_denied(request, message="Not today.", code="not_today")
+
+    def check_object_permissions(self, request: Request, obj: object) -> None:
+        super().permission_denied(request, code="not_today")
