@@ -1,10 +1,12 @@
 from typing import Sequence
 
-from django.db.models import Model
+from django.db.models import Model, QuerySet
 from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
+from rest_framework.pagination import CursorPagination, LimitOffsetPagination, PageNumberPagination
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.request import Request
 from rest_framework.serializers import Serializer
 from rest_framework.test import APIClient
 from typing_extensions import assert_type
@@ -54,3 +56,20 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def check_paginate_queryset_takes_sliceable_rows(
+    view: GenericAPIView[Model], books: QuerySet[Model], request: Request
+) -> None:
+    """
+    DRF's paginators count what they are given with count() or len() and slice it,
+    so a queryset, its values() rows and a list qualify, and a set, which cannot be sliced, does not.
+    """
+    view.paginate_queryset(books)
+    view.paginate_queryset(books.values("id"))
+    view.paginate_queryset(books.values_list("id", flat=True))
+    view.paginate_queryset([1, 2, 3])
+    view.paginate_queryset({1, 2, 3})  # type: ignore[arg-type]
+    PageNumberPagination().paginate_queryset([1, 2, 3], request)
+    LimitOffsetPagination().paginate_queryset(books.values("id"), request)
+    CursorPagination().paginate_queryset([1, 2, 3], request)  # type: ignore[arg-type]
