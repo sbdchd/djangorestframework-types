@@ -6,7 +6,7 @@ from django.db.models import Manager, Model
 from django.db.models.query import QuerySet
 from rest_framework import mixins, views
 from rest_framework.filters import BaseFilterBackend
-from rest_framework.pagination import BasePagination
+from rest_framework.pagination import BasePagination, _Sliceable
 from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.serializers import BaseSerializer
@@ -53,7 +53,7 @@ class GenericAPIView(views.APIView, UsesQuerySet[_MT_co]):
     def filter_queryset(self, queryset: QuerySet[_MT_co]) -> QuerySet[_MT_co]: ...
     @property
     def paginator(self) -> BasePagination | None: ...
-    def paginate_queryset(self, queryset: QuerySet[_MT_co] | Sequence[Any]) -> Sequence[Any] | None: ...
+    def paginate_queryset(self, queryset: _Sliceable[Any]) -> Sequence[Any] | None: ...
     def get_paginated_response(self, data: Any) -> Response: ...
 
 class CreateAPIView(mixins.CreateModelMixin, GenericAPIView[_MT_co]):
