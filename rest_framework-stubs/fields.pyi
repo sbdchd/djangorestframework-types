@@ -1,4 +1,5 @@
 import datetime
+import sys
 import uuid
 from collections import OrderedDict
 from collections.abc import (
@@ -21,13 +22,17 @@ from typing import (
     NoReturn,
     Optional,
     Protocol,
-    TypeVar,
     Union,
 )
 
 from django.core.files.base import File
 from django.db import models
 from rest_framework.serializers import BaseSerializer
+
+if sys.version_info >= (3, 13):
+    from typing import TypeVar
+else:
+    from typing_extensions import TypeVar
 
 class _Empty(Enum):
     sentinel = 0
@@ -72,10 +77,10 @@ NOT_REQUIRED_DEFAULT: str
 USE_READONLYFIELD: str
 MISSING_ERROR_MESSAGE: str
 
-_IN = TypeVar("_IN")  # Instance Type
-_VT = TypeVar("_VT")  # Value Type
-_DT = TypeVar("_DT")  # Data Type
-_RP = TypeVar("_RP")  # Representation Type
+_IN = TypeVar("_IN", default=Any)  # Instance Type
+_VT = TypeVar("_VT", default=Any)  # Value Type
+_DT = TypeVar("_DT", default=Any)  # Data Type
+_RP = TypeVar("_RP", default=Any)  # Representation Type
 
 class SupportsToPython(Protocol):
     def to_python(self, value: Any) -> Any: ...
