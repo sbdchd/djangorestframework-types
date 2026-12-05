@@ -1,6 +1,8 @@
 from typing import Sequence
 
 from django.db.models import Model
+from django.http import HttpRequest, HttpResponse
+from django.urls import include, path
 from django.urls.resolvers import URLPattern, URLResolver
 from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
@@ -61,11 +63,23 @@ def test_filter_backends_types() -> None:
 
 def test_router_urls_are_url_patterns() -> None:
     """
-    A router's patterns go straight into a urlpatterns list or include(),
-    and format_suffix_patterns hands back resolvers for the includes it was given.
+    A router builds only URLPattern objects, so DRF's documented
+    `urlpatterns += router.urls` and `urlpatterns = format_suffix_patterns(urlpatterns)`
+    type check, and format_suffix_patterns hands back a resolver for each include it was given.
     """
+
+    def view(request: HttpRequest) -> HttpResponse:
+        return HttpResponse()
+
     router = DefaultRouter()
 
-    assert_type(router.get_urls(), list[URLPattern | URLResolver])
-    assert_type(router.urls, list[URLPattern | URLResolver])
-    assert_type(format_suffix_patterns(router.urls), list[URLPattern | URLResolver])
+    assert_type(router.get_urls(), list[URLPattern])
+    assert_type(router.urls, list[URLPattern])
+
+    urlpatterns = [path("forgot-password/", view)]
+    urlpatterns += router.urls
+    urlpatterns = format_suffix_patterns(urlpatterns)
+    assert_type(urlpatterns, list[URLPattern])
+
+    with_include: list[URLPattern | URLResolver] = [path("api/", include(router.urls)), *router.urls]
+    assert_type(format_suffix_patterns(with_include), list[URLPattern | URLResolver])

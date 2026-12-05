@@ -1,16 +1,19 @@
 from collections.abc import Sequence
 from re import Pattern
+from typing import TypeVar
 
-from django.urls.resolvers import RoutePattern, URLPattern, URLResolver
+from django.urls.resolvers import URLPattern, URLResolver
+
+_P = TypeVar("_P", bound=URLPattern | URLResolver)
 
 def apply_suffix_patterns(
-    urlpatterns: Sequence[URLResolver | RoutePattern | URLPattern | Pattern[str]],
+    urlpatterns: Sequence[_P],
     suffix_pattern: str | Pattern[str],
     suffix_required: bool,
     suffix_route: str | None = ...,
-) -> list[URLPattern | URLResolver]: ...
+) -> list[_P]: ...
 def format_suffix_patterns(
-    urlpatterns: Sequence[URLResolver | RoutePattern | URLPattern | Pattern[str]],
+    urlpatterns: Sequence[_P],
     suffix_required: bool = ...,
     allowed: list[URLPattern | Pattern[str] | str] | None = ...,
-) -> list[URLPattern | URLResolver]: ...
+) -> list[_P]: ...
