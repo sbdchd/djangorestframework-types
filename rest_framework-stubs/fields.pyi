@@ -27,6 +27,7 @@ from typing import (
 
 from django.core.files.base import File
 from django.db import models
+from django.utils.functional import _StrOrPromise
 from rest_framework.serializers import BaseSerializer
 
 class _Empty(Enum):
@@ -94,9 +95,9 @@ class Field(Generic[_VT, _DT, _RP, _IN]):
     allow_null: bool = ...
     default: _VT | None = ...
     default_empty_html: Any = ...
-    default_error_messages: dict[str, str] = ...
+    default_error_messages: dict[str, _StrOrPromise] = ...
     default_validators: list[Callable[..., Any]] = ...
-    error_messages: dict[str, str] = ...
+    error_messages: dict[str, _StrOrPromise] = ...
     field_name: str | None = ...
     help_text: str | None = ...
     initial: _VT | Callable[[], _VT] | None = ...
@@ -121,7 +122,7 @@ class Field(Generic[_VT, _DT, _RP, _IN]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -255,7 +256,7 @@ class CharField(Field[str, str, str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         allow_blank: bool = ...,
@@ -280,7 +281,7 @@ class RegexField(CharField):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         allow_blank: bool = ...,
@@ -304,7 +305,7 @@ class SlugField(CharField):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         allow_blank: bool = ...,
@@ -331,7 +332,7 @@ class UUIDField(Field[uuid.UUID, Union[uuid.UUID, str, int], str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -352,7 +353,7 @@ class IPAddressField(CharField):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         allow_blank: bool = ...,
@@ -380,7 +381,7 @@ class IntegerField(Field[int, Union[float, int, str], int, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -404,7 +405,7 @@ class FloatField(Field[float, Union[float, int, str], str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -438,7 +439,7 @@ class DecimalField(Field[Decimal, Union[int, float, str, Decimal], str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -464,7 +465,7 @@ class DateTimeField(Field[datetime.datetime, Union[datetime.datetime, str], str,
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -488,7 +489,7 @@ class DateField(Field[datetime.date, Union[datetime.date, str], str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -510,7 +511,7 @@ class TimeField(Field[datetime.time, Union[datetime.time, str], str, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -532,7 +533,7 @@ class DurationField(Field[datetime.timedelta, Union[datetime.timedelta, str], st
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -557,7 +558,7 @@ class ChoiceField(Field[str, Union[str, int, tuple[str | int, str | int | tuple[
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         html_cutoff: int = ...,
@@ -599,7 +600,7 @@ class MultipleChoiceField(
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         html_cutoff: int = ...,
@@ -625,7 +626,7 @@ class FilePathField(ChoiceField):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         html_cutoff: int = ...,
@@ -649,7 +650,7 @@ class FileField(Field[File, File, Union[str, None], Any]):  # this field can ret
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         max_length: int = ...,
@@ -671,7 +672,7 @@ class ImageField(FileField):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         max_length: int = ...,
@@ -698,7 +699,7 @@ class ListField(Field[list[Any], list[Any], list[Any], Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         *,
@@ -723,7 +724,7 @@ class DictField(Field[dict[Any, Any], dict[Any, Any], dict[Any, Any], Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         *,
@@ -752,7 +753,7 @@ class JSONField(
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         *,
@@ -779,7 +780,7 @@ class SerializerMethodField(Field[Any, Any, Any, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -800,7 +801,7 @@ class ModelField(Field[Any, Any, Any, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         max_length: int = ...,
