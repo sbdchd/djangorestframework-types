@@ -196,6 +196,17 @@ class APIClient(APIRequestFactory, DjangoClient):  # pyright: ignore[reportIncom
         QUERY_STRING: str = ...,
         **extra: str,
     ) -> Response: ...
+    def generic(  # type: ignore[override]
+        self,
+        method: str,
+        path: str,
+        data: _RequestData = ...,
+        content_type: str = ...,
+        secure: bool = ...,
+        *,
+        QUERY_STRING: str = ...,
+        **extra: str,
+    ) -> Response: ...
     def logout(self) -> None: ...
 
 class APITransactionTestCase(testcases.TransactionTestCase):
