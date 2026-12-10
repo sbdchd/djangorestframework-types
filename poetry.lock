@@ -97,13 +97,13 @@ bcrypt = ["bcrypt"]
 
 [[package]]
 name = "django-types"
-version = "0.3.1"
+version = "0.25.0"
 description = "Type stubs for Django"
 optional = false
-python-versions = ">=3.7,<4.0"
+python-versions = ">=3.10"
 files = [
-    {file = "django-types-0.3.1.tar.gz", hash = "sha256:2bf338bd897470d635e0c61e74213082d8a4b1b607105101988b20b1e8675cd3"},
-    {file = "django_types-0.3.1-py3-none-any.whl", hash = "sha256:f6d1c7e8d0380edfaee2dcccdad51975897fc493df2278076d651fee03b5b8ed"},
+    {file = "django_types-0.25.0-py3-none-any.whl", hash = "sha256:d29e6e8c5e56e2a0708f7dea17707c59c465132e080e94e0ddd80a3f0ed09912"},
+    {file = "django_types-0.25.0.tar.gz", hash = "sha256:903de19214f34e2cfa206ef65e3e33b930bb96d5cd12b7fed1ec9760939749d1"},
 ]
 
 [[package]]
@@ -574,4 +574,4 @@ files = [
 [metadata]
 lock-version = "2.0"
 python-versions = "^3.8"
-content-hash = "330fb7c49baa1449b0235a2ca26767a3c974264e447d8ac8ae58e174b6110329"
+content-hash = "ef547dc4493128276617d300d0fb70093e63d3720d6d533137dcbd63cb6e112e"

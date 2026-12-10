@@ -14,6 +14,7 @@ from typing import (
 
 from django.db import models
 from django.db.models import Manager, QuerySet
+from django.utils.functional import _StrOrPromise
 from rest_framework.exceptions import APIException as APIException
 from rest_framework.exceptions import AuthenticationFailed as AuthenticationFailed
 from rest_framework.exceptions import ErrorDetail as ErrorDetail
@@ -102,7 +103,7 @@ class BaseSerializer(Field[Any, Any, Any, Any]):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -169,7 +170,7 @@ class ListSerializer(BaseSerializer):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
     ): ...
@@ -215,7 +216,7 @@ class ModelSerializer(Serializer, BaseSerializer):
         label: str = ...,
         help_text: str = ...,
         style: dict[str, Any] = ...,
-        error_messages: dict[str, str] = ...,
+        error_messages: Mapping[str, _StrOrPromise] = ...,
         validators: Sequence[Callable[..., Any]] = ...,
         allow_null: bool = ...,
         allow_empty: bool = ...,
