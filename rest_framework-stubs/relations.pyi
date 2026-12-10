@@ -6,6 +6,7 @@ from typing import (
 )
 
 from django.db.models import Manager, Model, QuerySet
+from django.utils.functional import _StrOrPromise
 from rest_framework.fields import Field, Option
 from rest_framework.request import Request
 
@@ -50,7 +51,7 @@ class RelatedField(Field[Any, Any, Any, Any]):
         help_text: str = ...,
         allow_null: bool = ...,
         validators: Sequence[Callable[..., Any]] | None = ...,
-        error_messages: dict[str, str] | None = ...,
+        error_messages: Mapping[str, _StrOrPromise] | None = ...,
         style: dict[str, str] | None = ...,
     ): ...
     # mypy doesn't accept the typing below, although its accurate to what this class is doing, hence the ignore
@@ -89,7 +90,7 @@ class PrimaryKeyRelatedField(RelatedField):
         help_text: str = ...,
         allow_null: bool = ...,
         validators: Sequence[Callable[..., Any]] | None = ...,
-        error_messages: dict[str, str] | None = ...,
+        error_messages: Mapping[str, _StrOrPromise] | None = ...,
         style: dict[str, str] | None = ...,
         pk_field: str | Field[Any, Any, Any, Any] | None = ...,
     ): ...
@@ -117,7 +118,7 @@ class HyperlinkedRelatedField(RelatedField):
         help_text: str = ...,
         allow_null: bool = ...,
         validators: Sequence[Callable[..., Any]] | None = ...,
-        error_messages: dict[str, str] | None = ...,
+        error_messages: Mapping[str, _StrOrPromise] | None = ...,
         style: dict[str, str] | None = ...,
         view_name: str | None = ...,
         lookup_field: str | None = ...,
@@ -148,7 +149,7 @@ class SlugRelatedField(RelatedField):
         help_text: str = ...,
         allow_null: bool = ...,
         validators: Sequence[Callable[..., Any]] | None = ...,
-        error_messages: dict[str, str] | None = ...,
+        error_messages: Mapping[str, _StrOrPromise] | None = ...,
         style: dict[str, str] | None = ...,
         slug_field: str | None = ...,
     ): ...
@@ -172,7 +173,7 @@ class ManyRelatedField(Field[Sequence[Any], Sequence[Any], list[Any], Any]):
         label: str | None = ...,
         help_text: str | None = ...,
         style: dict[str, str] | None = ...,
-        error_messages: dict[str, str] | None = ...,
+        error_messages: Mapping[str, _StrOrPromise] | None = ...,
         validators: Sequence[Callable[..., Any]] | None = ...,
         allow_null: bool = ...,
         child_relation: RelatedField = ...,
