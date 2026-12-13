@@ -1,7 +1,8 @@
-from typing import Sequence
+from typing import Any, Sequence
 
 from django.db.models import Model
 from rest_framework.decorators import permission_classes
+from rest_framework.fields import JSONField
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
@@ -54,3 +55,16 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+class HidingJSONField(JSONField):
+    """JSONField.to_representation hands back the stored JSON value (bytes with binary=True), not a str."""
+
+    def to_representation(self, value: dict[str, object] | list[dict[str, object]]) -> object:
+        if self.binary:
+            return super().to_representation(value)
+        return {"hidden": True}
+
+
+def test_json_field_to_representation_type() -> None:
+    assert_type(JSONField().to_representation({"a": 1}), Any)
