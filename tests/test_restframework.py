@@ -1,12 +1,15 @@
 from typing import Sequence
 
 from django.db.models import Model
+from django.http import HttpRequest
+from django.http.response import HttpResponse
 from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
 from rest_framework.permissions import IsAdminUser, IsAuthenticated
 from rest_framework.serializers import Serializer
 from rest_framework.test import APIClient
+from rest_framework.views import APIView
 from typing_extensions import assert_type
 
 
@@ -54,3 +57,15 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_api_view_dispatch_returns_a_response() -> None:
+    """
+    dispatch is the entry point that mixins override and wrap,
+    and it hands back the response, like Django's View.dispatch.
+    """
+
+    class PingView(APIView):
+        pass
+
+    assert_type(PingView().dispatch(HttpRequest()), HttpResponse)
