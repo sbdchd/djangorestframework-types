@@ -1,6 +1,7 @@
-from typing import Sequence
+from typing import Literal, Sequence
 
 from django.db.models import Model
+from rest_framework import status
 from rest_framework.decorators import permission_classes
 from rest_framework.filters import FilterBackendProtocol
 from rest_framework.generics import GenericAPIView
@@ -54,3 +55,10 @@ def test_filter_backends_types() -> None:
     # At least assigning to filter_backends works fine, that's our main concern here.
     assert_type(BookAPIView.filter_backends, Sequence[type[FilterBackendProtocol]])  # type: ignore[assert-type]
     assert_type(UnspecifiedAPIView.serializer_class, type[EmptySerializer])
+
+
+def test_status_code_types() -> None:
+    assert_type(status.HTTP_102_PROCESSING, Literal[102])
+    assert_type(status.HTTP_103_EARLY_HINTS, Literal[103])
+    assert_type(status.HTTP_421_MISDIRECTED_REQUEST, Literal[421])
+    assert_type(status.HTTP_425_TOO_EARLY, Literal[425])
